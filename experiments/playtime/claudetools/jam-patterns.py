@@ -10,7 +10,7 @@ at least two distinct variants; docs/DRUM-JAM.md has the table and the reasons).
 dropped (Electro repeats four of its sections).
 
 usage: python3 -I claudetools/jam-patterns.py
-env:   DREAMENGINE=/path/to/dreamengine (default ~/Projects/dreamengine)
+env:   DREAMENGINE=/path/to/dreamengine (default ~/Projects/dreamengine-studio, else ~/Projects/dreamengine)
 
 The output is GENERATED: rerun this, don't edit it. Provenance is uneven (dreamengine's runtime/drumpat.h:
 the maker's own drum-patterns.lua, citing "Drum Machine - 260 Patterns" for its core set only).
@@ -31,7 +31,14 @@ GENRES = [
 BOOK = re.compile(r'^(Funk|Disco|Rhythm & Blues|Afro-Cuban|Rock|Pop|Reggae|Ballad|Samba) [0-9]')
 
 here = os.path.dirname(os.path.abspath(__file__))
-engine = os.environ.get('DREAMENGINE', os.path.expanduser('~/Projects/dreamengine'))
+def find_engine():
+    """DREAMENGINE, else ~/Projects/dreamengine-studio, else an older clone named ~/Projects/dreamengine."""
+    if os.environ.get('DREAMENGINE'):
+        return os.environ['DREAMENGINE']
+    studio = os.path.expanduser('~/Projects/dreamengine-studio')
+    return studio if os.path.isdir(os.path.join(studio, 'runtime')) else os.path.expanduser('~/Projects/dreamengine')
+
+engine = find_engine()
 src = os.path.join(engine, 'tools', 'drum-patterns.json')
 out = os.path.join(here, '..', 'src', 'music-jam-patterns.lua')
 

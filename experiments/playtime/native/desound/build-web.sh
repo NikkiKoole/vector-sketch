@@ -5,7 +5,11 @@
 # and a dreamengine checkout; override with DREAMENGINE=/path/to/dreamengine.
 set -e
 cd "$(dirname "$0")"
-DREAMENGINE="${DREAMENGINE:-$HOME/Projects/dreamengine}"
+# the engine repo is dreamengine-studio now; older clones keep the folder name dreamengine
+if [ -z "$DREAMENGINE" ]; then
+    DREAMENGINE="$HOME/Projects/dreamengine-studio"
+    [ -f "$DREAMENGINE/runtime/sound.h" ] || DREAMENGINE="$HOME/Projects/dreamengine"
+fi
 R="$DREAMENGINE/runtime"
 [ -f "$R/sound.h" ] || { echo "no dreamengine runtime at $R" >&2; exit 1; }
 OUT="${1:-desound.wasm}"

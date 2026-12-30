@@ -9,7 +9,7 @@ Each file's top comment is the full usage; this page is the map, and what each o
 | Need | For | Install |
 |---|---|---|
 | `luajit` | every `.lua` tool run outside the game | `brew install luajit` |
-| `libdesound.dylib` | anything that makes sound offline (render-music, drum-audition, the music checks) | dreamengine in `~/Projects/dreamengine`, then `native/desound/build.sh` (docs/SOUND-SYNTH.md). Rebuild after pulling dreamengine |
+| `libdesound.dylib` | anything that makes sound offline (render-music, drum-audition, the music checks) | dreamengine-studio in `~/Projects/dreamengine-studio` (or an older clone in `~/Projects/dreamengine`), then `native/desound/build.sh` (docs/SOUND-SYNTH.md). Rebuild after pulling dreamengine |
 | LÖVE 11.5 | scan2tex, drawcall-bench, make-door-rooms, snapshot.sh | `/Applications/love115.app` |
 | Pillow, numpy, scipy | scan2tex, texture-outline | `python3 -I -m pip install --break-system-packages pillow numpy scipy` |
 | mido, music21 | score-from-midi / -text / -xml | same command, `mido music21` (or the `~/.venvs/scores` venv, docs/MUSIC-ANALYSIS.md) |

@@ -5,7 +5,11 @@
 # (runtime/sound_ctx.h is generated there, so pin to a known-good commit).
 set -e
 cd "$(dirname "$0")"
-DREAMENGINE="${DREAMENGINE:-$HOME/Projects/dreamengine}"
+# the engine repo is dreamengine-studio now; older clones keep the folder name dreamengine
+if [ -z "$DREAMENGINE" ]; then
+    DREAMENGINE="$HOME/Projects/dreamengine-studio"
+    [ -f "$DREAMENGINE/runtime/sound.h" ] || DREAMENGINE="$HOME/Projects/dreamengine"
+fi
 R="$DREAMENGINE/runtime"
 [ -f "$R/sound.h" ] || { echo "no dreamengine runtime at $R" >&2; exit 1; }
 # into a temp file, then renamed: a game running with the old library keeps its copy (writing over

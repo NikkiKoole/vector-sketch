@@ -16,7 +16,14 @@ Run from experiments/playtime (export needs luajit for the tables).
 """
 import json, os, struct, subprocess, sys
 
-SAVES = [os.path.expanduser('~/Projects/dreamengine/build/saves/' + d) for d in ('pianoroll', 'piano-roll')]
+def find_engine():
+    """DREAMENGINE, else ~/Projects/dreamengine-studio, else an older clone named ~/Projects/dreamengine."""
+    if os.environ.get('DREAMENGINE'):
+        return os.environ['DREAMENGINE']
+    studio = os.path.expanduser('~/Projects/dreamengine-studio')
+    return studio if os.path.isdir(os.path.join(studio, 'runtime')) else os.path.expanduser('~/Projects/dreamengine')
+
+SAVES = [os.path.join(find_engine(), 'build', 'saves', d) for d in ('pianoroll', 'piano-roll')]
 MAGIC, HEAD, NOTE = 0x50524C4C, '<IiiiiiB3xf', '<b3xffBB2x'
 TRACK = {'bass': 0, 'keys': 1, 'drums': 3}
 DRUMS = {'bapKick': 36, 'rim': 37, 'brush': 38, 'shaker': 42, 'wood': 44}

@@ -7,7 +7,7 @@ Playtime uses the synth from the user's own engine, dreamengine (`git@github.com
 Ideas for the music: [MUSIC-IDEAS.md](MUSIC-IDEAS.md). The Mipo voices, Puppetmaker 2's band and the voice lab (the sound-effects side): [PUPPETMAKER-SOUND.md](PUPPETMAKER-SOUND.md).
 
 ## Setting up on a new machine
-1. Clone dreamengine to `~/Projects/dreamengine`, or anywhere else and set `DREAMENGINE=/path`.
+1. Clone dreamengine-studio to `~/Projects/dreamengine-studio` (an older clone at `~/Projects/dreamengine` is found too), or anywhere else and set `DREAMENGINE=/path`.
 2. Run `native/desound/build.sh` to make `native/desound/libdesound.dylib`. The dylib is gitignored, so every machine builds its own. Rebuild after pulling dreamengine. It was last built against dreamengine `cb82042a` (2026-11-02: dreamengine-studio#47's booked slides, accent, group bus and stereo width, plus `instrument_mono`; see the gotcha below).
 3. Without the dylib the app still runs. Every synth call does nothing, and `[synth] missing ...` is printed once.
 4. On iOS (`./playtime.sh device`, 2026-10-31) there's no dylib: `native/desound/build-ios.sh` makes a static library that `native/ios/device.sh` links into the app, with `-u` for every function in synth.lua's `CDEF` (the linker strips what nothing in C calls). `synth.lua` and the render thread then use `ffi.C`. Phones queue 4 × 1024 frames (~93 ms): the desktop's 3 × 512 ran dry ~26 times a second on an iPhone SE 2.

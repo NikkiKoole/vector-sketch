@@ -25,6 +25,6 @@ In the browser:
     ./webtest/serve.sh 8080 dollhouse    # then open http://localhost:8080 and click once for sound
 
 The web build needs love.js (`npm i -g love.js`); for the synth also emscripten
-(`brew install emscripten`) and dreamengine checked out at ~/Projects/dreamengine.
+(`brew install emscripten`) and dreamengine-studio checked out at ~/Projects/dreamengine-studio (or an older clone at ~/Projects/dreamengine).
 Without those (or without native/desound/build.sh run on the desktop) there's no synth
 music, and the Mipos use their sound samples instead. More in docs/WEB-EXPORT-LOVEJS.md.
